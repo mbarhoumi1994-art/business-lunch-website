@@ -1,0 +1,126 @@
+
+/* 1. Grid - تنظيم الأكلات في 3 أعمدة */
+.dishes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+}
+
+/* 2. Dish Card - بطاقة الأكلة */
+.dish {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 30px 40px;
+    border: 2px solid transparent;
+    border-radius: 35px;
+    background-color: white;
+    cursor: pointer;
+    filter: drop-shadow(17px 19px 24px rgba(0, 0, 0, 0.13));
+}
+
+/* 3. Dish Image - صورة الأكلة */
+.dish img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    border-radius: 35px;
+}
+
+/* 4. Price - السعر */
+.dish .price {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+/* 5. Dish Name - اسم الأكلة */
+.dish .dish-name {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/* 6. Weight - الوزن أو الحجم */
+.dish .weight {
+    margin-top: auto;
+    color: gray;
+    font-size: 16px;
+}
+
+/* 7. Add Button - زر الإضافة */
+.dish button {
+    margin-top: 15px;
+    padding: 10px 30px;
+    border: none;
+    border-radius: 10px;
+    background-color: #f1eee9;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+/* 8. Hover - تأثير مرور الفأرة */
+.dish:hover {
+    border-color: tomato;
+}
+
+.dish:hover button {
+    background-color: tomato;
+    color: white;
+}
+
+/* Tablet - شاشات متوسطة */
+@media (max-width: 800px) {
+    .dishes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dish {
+        padding: 20px;
+    }
+}
+
+/* Mobile - الهواتف */
+@media (max-width: 600px) {
+    .dishes {
+        grid-template-columns: 1fr;
+    }
+
+    .dish {
+        padding: 20px;
+    }
+}
+
+/* Mobile improvements */
+@media (max-width: 600px) {
+    main {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .dishes {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .dish {
+        padding: 20px;
+    }
+
+    .dish img {
+        width: 100%;
+        height: auto;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
