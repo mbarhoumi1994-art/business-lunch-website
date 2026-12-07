@@ -1,0 +1,36 @@
+/* Lab 3: order form. Shared styles from TP1/TP2 remain unchanged. */
+.order-section { padding: 12px 40px 60px; width: 100%; }
+.order-container { max-width: 1120px; margin: 0 auto; }
+.order-container > h2 { font-size: 28px; margin: 0 0 26px; text-align: center; }
+.order-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; }
+.order-column { min-width: 0; }
+.order-column h3 { font-size: 22px; margin: 0 0 25px; }
+.form-field { margin-bottom: 20px; display: flex; flex-direction: column; gap: 9px; }
+.form-field label, .delivery-fieldset legend { font-size: 16px; font-weight: 500; }
+.form-field select, .form-field input, .form-field textarea {
+    display: block; width: 100%; min-height: 46px; padding: 11px 14px;
+    border: 1px solid #c9c9c9; border-radius: 7px; background: #fff;
+    color: #333; font: inherit;
+}
+.form-field textarea { min-height: 120px; resize: vertical; }
+.form-field :is(input, select, textarea):focus-visible, .checkbox-field input:focus-visible, .radio-field input:focus-visible {
+    outline: 2px solid tomato; outline-offset: 2px;
+}
+.checkbox-field, .radio-field { display: flex; align-items: flex-start; gap: 10px; margin: 15px 0; }
+.checkbox-field input, .radio-field input { width: 18px; height: 18px; margin: 0; accent-color: tomato; flex-shrink: 0; }
+.checkbox-field label, .radio-field label { line-height: 1.35; cursor: pointer; }
+.delivery-fieldset { border: 0; padding: 0; margin: 22px 0; min-width: 0; }
+.delivery-fieldset legend { margin-bottom: 9px; }
+.form-actions { display: flex; gap: 12px; margin-top: 28px; }
+.form-actions button { flex: 1; min-height: 47px; border-radius: 7px; font: inherit; font-weight: 500; cursor: pointer; padding: 10px; }
+.reset-button { color: #333; border: 1px solid #bbb; background: #f1eee9; }
+.submit-button { color: #fff; border: 1px solid tomato; background: tomato; }
+.reset-button:hover { background: #e2ded7; }
+.submit-button:hover { background: #ea4937; }
+@media (max-width: 800px) { .order-section { padding: 10px 24px 40px; } .order-columns { gap: 24px; } }
+@media (max-width: 600px) {
+    .order-section { padding: 6px 20px 35px; }
+    .order-columns { grid-template-columns: 1fr; gap: 28px; }
+    .order-container > h2 { font-size: 24px; }
+    .order-column h3 { font-size: 20px; }
+}
