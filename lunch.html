@@ -22,81 +22,15 @@
 <main>
     <section>
         <h2>Супы</h2>
-        <div class="dishes">
-            <div class="dish">
-                <img src="images/soups/gazpacho.jpg" alt="Гаспачо">
-                <p class="price">220 руб.</p>
-                <p class="dish-name">Гаспачо</p>
-                <p class="weight">300 г</p>
-                <button type="button">Добавить</button>
-            </div>
-            <div class="dish">
-                <img src="images/soups/norwegian_soup.jpg" alt="Норвежский суп">
-                <p class="price">280 руб.</p>
-                <p class="dish-name">Норвежский суп</p>
-                <p class="weight">350 г</p>
-                <button type="button">Добавить</button>
-            </div>
-            <div class="dish">
-                <img src="images/soups/mushroom_soup.jpg" alt="Грибной суп">
-                <p class="price">200 руб.</p>
-                <p class="dish-name">Грибной суп</p>
-                <p class="weight">300 г</p>
-                <button type="button">Добавить</button>
-            </div>
-        </div>
+        <div class="dishes" data-category="soup"></div>
     </section>
     <section>
         <h2>Главные блюда</h2>
-        <div class="dishes">
-            <div class="dish">
-                <img src="images/main_course/chickencutletsandmashedpotatoes.jpg" alt="Куриные котлеты с пюре">
-                <p class="price">350 руб.</p>
-                <p class="dish-name">Куриные котлеты с пюре</p>
-                <p class="weight">350 г</p>
-                <button type="button">Добавить</button>
-            </div>
-            <div class="dish">
-                <img src="images/main_course/friedpotatoeswithmushrooms1.jpg" alt="Жареная картошка с грибами">
-                <p class="price">300 руб.</p>
-                <p class="dish-name">Жареная картошка с грибами</p>
-                <p class="weight">300 г</p>
-                <button type="button">Добавить</button>
-            </div>
-            <div class="dish">
-                <img src="images/main_course/lasagna.jpg" alt="Лазанья">
-                <p class="price">400 руб.</p>
-                <p class="dish-name">Лазанья</p>
-                <p class="weight">300 г</p>
-                <button type="button">Добавить</button>
-            </div>
-        </div>
+        <div class="dishes" data-category="main_course"></div>
     </section>
     <section>
         <h2>Напитки</h2>
-        <div class="dishes">
-            <div class="dish">
-                <img src="images/beverages/applejuice.jpg" alt="Яблочный сок">
-                <p class="price">120 руб.</p>
-                <p class="dish-name">Яблочный сок</p>
-                <p class="weight">300 мл</p>
-                <button type="button">Добавить</button>
-            </div>
-            <div class="dish">
-                <img src="images/beverages/carrotjuice.jpg" alt="Морковный сок">
-                <p class="price">130 руб.</p>
-                <p class="dish-name">Морковный сок</p>
-                <p class="weight">300 мл</p>
-                <button type="button">Добавить</button>
-            </div>
-            <div class="dish">
-                <img src="images/beverages/orangejuice.jpg" alt="Апельсиновый сок">
-                <p class="price">150 руб.</p>
-                <p class="dish-name">Апельсиновый сок</p>
-                <p class="weight">300 мл</p>
-                <button type="button">Добавить</button>
-            </div>
-        </div>
+        <div class="dishes" data-category="beverage"></div>
     </section>
 </main>
 
@@ -107,33 +41,17 @@
             <div class="order-columns">
                 <div class="order-column">
                     <h3>Ваш заказ</h3>
-                    <div class="form-field">
-                        <label for="soup">Суп</label>
-                        <select id="soup" name="soup" required>
-                            <option value="" selected>Выберите суп</option>
-                            <option value="gaspacho">Гаспачо</option>
-                            <option value="norwegian_soup">Норвежский суп</option>
-                            <option value="mushroom_soup">Грибной суп</option>
-                        </select>
+                    <div id="order-summary" class="order-summary" aria-live="polite">
+                        <p id="order-empty">Ничего не выбрано</p>
+                        <div id="order-selected" hidden></div>
+                        <div id="order-total" hidden>
+                            <h4>Стоимость заказа</h4>
+                            <p id="total-price">0 руб.</p>
+                        </div>
                     </div>
-                    <div class="form-field">
-                        <label for="main-course">Главное блюдо</label>
-                        <select id="main-course" name="main_course" required>
-                            <option value="" selected>Выберите главное блюдо</option>
-                            <option value="chicken_cutlets">Куриные котлеты с пюре</option>
-                            <option value="fried_potatoes">Жареная картошка с грибами</option>
-                            <option value="lasagna">Лазанья</option>
-                        </select>
-                    </div>
-                    <div class="form-field">
-                        <label for="beverage">Напиток</label>
-                        <select id="beverage" name="beverage" required>
-                            <option value="" selected>Выберите напиток</option>
-                            <option value="apple_juice">Яблочный сок</option>
-                            <option value="carrot_juice">Морковный сок</option>
-                            <option value="orange_juice">Апельсиновый сок</option>
-                        </select>
-                    </div>
+                    <input type="hidden" id="chosen-soup" name="soup" value="">
+                    <input type="hidden" id="chosen-main_course" name="main_course" value="">
+                    <input type="hidden" id="chosen-beverage" name="beverage" value="">
                     <div class="form-field">
                         <label for="comment">Комментарий к заказу</label>
                         <textarea id="comment" name="comment" rows="5" placeholder="Ваши пожелания к заказу"></textarea>
@@ -194,32 +112,8 @@
     <p>Email: <a href="mailto:info@vkusny-obed.ru">info@vkusny-obed.ru</a></p>
     <p>Адрес: Москва, Россия</p>
 </footer>
-<script>
-    const orderForm = document.getElementById('order-form');
-    const deliverySpecific = document.getElementById('delivery-specific');
-    const deliveryTime = document.getElementById('delivery-time');
-
-    function updateDeliveryTimeRequirement() {
-        deliveryTime.required = deliverySpecific.checked;
-    }
-
-    orderForm.addEventListener('change', updateDeliveryTimeRequirement);
-    orderForm.addEventListener('reset', function (event) {
-        // Clear everything, including the initially checked newsletter checkbox.
-        event.preventDefault();
-        for (const field of orderForm.elements) {
-            if (field instanceof HTMLInputElement) {
-                if (field.type === 'checkbox' || field.type === 'radio') {
-                    field.checked = false;
-                } else if (field.type !== 'submit' && field.type !== 'reset') {
-                    field.value = '';
-                }
-            } else if (field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement) {
-                field.value = '';
-            }
-        }
-        deliveryTime.required = false;
-    });
-</script>
+<script src="js/dishes.js" defer></script>
+<script src="js/render.js" defer></script>
+<script src="js/order.js" defer></script>
 </body>
 </html>

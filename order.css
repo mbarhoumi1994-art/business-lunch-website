@@ -34,3 +34,13 @@
     .order-container > h2 { font-size: 24px; }
     .order-column h3 { font-size: 20px; }
 }
+
+/* TP4: dynamically updated order summary. */
+.order-summary { min-height: 110px; margin-bottom: 20px; }
+.order-summary [hidden] { display: none !important; }
+#order-empty { color: #777; margin: 0; }
+.selected-category { margin: 0 0 18px; }
+.selected-category h4, #order-total h4 { font-size: 16px; margin: 0 0 8px; }
+.selected-category p { margin: 0; line-height: 1.5; }
+#order-total { border-top: 1px solid #ddd; padding-top: 16px; margin: 18px 0; }
+#total-price { font-size: 21px; font-weight: 700; margin: 0; }
